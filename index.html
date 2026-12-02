@@ -261,6 +261,10 @@ const put=(v,...c)=>v.replaceChildren(...c.flat(Infinity).filter(x=>x!=null&&x!=
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const API="https://script.google.com/macros/s/AKfycbwbvfR_0w_VCmqap5lHR8jzguIIwoT4zrXtU9zQUtR15kj4TnSOQ2SpsyDOoQ1jt-4/exec";
 const IN_GOOGLE=!!(window.google&&google.script&&google.script.run);
+/* אנדרואיד: אפליקציית Gmail תופסת קישורי mail.google.com ופותחת את תיבת הדואר במקום את המייל עצמו. מכריחים פתיחה בדפדפן Chrome, שם הקישור מגיע לשרשור. */
+const IS_ANDROID=/Android/i.test(navigator.userAgent);
+function chromeIntent(u){const x=new URL(u);return "intent://"+x.host+x.pathname+x.search+x.hash+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(u)+";end"}
+document.addEventListener("click",e=>{if(!IS_ANDROID||IN_GOOGLE)return;const a=e.target.closest&&e.target.closest('a[href^="https://mail.google.com/"]');if(!a)return;e.preventDefault();setTimeout(()=>{location.href=chromeIntent(a.href)},0)},true);
 function run(fn,...args){
   if(IN_GOOGLE)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e&&e.message?e:new Error(String(e))))[fn](...args));
   return fetch(API,{method:"POST",body:JSON.stringify({fn,args}),redirect:"follow"}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||"שגיאה");return j.data})}
