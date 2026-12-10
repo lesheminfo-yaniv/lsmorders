@@ -10,6 +10,7 @@
 <style>
 /* מעקב רצפת ייצור: פס כותרת, מוני מצב, עץ הזמנות או לוח שלבים, כרטיס הזמנה בצד, עוזר קולי צף */
 :root{
+  --fs:1.15;   /* מכפיל גודל הטקסט בכל הדף; הכפתור "גודל טקסט" משנה אותו ושומר בדפדפן */
   --bg:#eef1f4;--panel:#fff;--ink:#1b2430;--muted:#5d6b7b;--line:#d6dde5;--steel:#2f4a66;--steel2:#3d6189;
   --accent:#e0a100;--accent-ink:#2a1f00;--ok:#1f7a4c;--warn:#b26b00;--bad:#b3261e;--chip:#e6ebf1;
   --display:"Rubik",Arial,sans-serif;--body:"Assistant",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -17,7 +18,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#12171d;--panel:#1a222b;--ink:#e7edf3;--muted:#9aa8b7;--line:#2c3743;--steel:#8fb1d4;--steel2:#6d93bb;--accent:#f2b81c;--accent-ink:#1e1600;--ok:#57c28a;--warn:#e8a44a;--bad:#ff8a80;--chip:#24303c;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+body{background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.5 var(--body)}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -29,24 +30,24 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .bar{background:var(--steel);color:#fff;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
 .bar .in{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .logo{display:flex;align-items:center;gap:10px}
-.logo .mark{width:34px;height:34px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em}
-.logo h1{font-size:20px;color:#fff}
-.logo small{display:block;font-size:12px;opacity:.8;font-family:var(--body)}
+.logo .mark{width:34px;height:34px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:calc(15px*var(--fs));letter-spacing:.02em}
+.logo h1{font-size:calc(20px*var(--fs));color:#fff}
+.logo small{display:block;font-size:calc(12px*var(--fs));opacity:.8;font-family:var(--body)}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:9px;padding:3px}
 .tabs button{border:0;background:transparent;color:#fff;opacity:.8;padding:7px 14px;border-radius:7px;font-weight:600}
 .tabs button[aria-selected="true"]{background:#fff;color:var(--steel);opacity:1}
 .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto;white-space:nowrap}
-@media(max-width:640px){.tabs button{padding:7px 9px;font-size:13.5px}}
+@media(max-width:640px){.tabs button{padding:7px 9px;font-size:calc(13.5px*var(--fs))}}
 .sp{flex:1}
-.who{font-size:13px;opacity:.85}
-.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:7px;padding:6px 10px;font-size:13px}
+.who{font-size:calc(13px*var(--fs));opacity:.85}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:7px;padding:6px 10px;font-size:calc(13px*var(--fs))}
 
 .wrap{max-width:1500px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
-.sync{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.sync{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-bottom:10px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:right}
-.kpi b{display:block;font-family:var(--display);font-size:26px;line-height:1.1}
-.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi b{display:block;font-family:var(--display);font-size:calc(26px*var(--fs));line-height:1.1}
+.kpi span{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .kpi.alert b{color:var(--bad)}
 .kpi.on{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -54,7 +55,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .filters input{flex:1;min-width:200px}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;font-weight:600}
 .btn.primary{background:var(--steel);border-color:var(--steel);color:#fff}
-.note{font-size:12.5px;color:var(--muted)}
+.note{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 
 /* עץ */
@@ -63,19 +64,19 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .orow.miss{border-inline-start-color:var(--warn)} .orow.late,.orow.flag{border-inline-start-color:var(--bad)}
 .orow.hist{border-inline-start-color:var(--ok)}
 .ohead{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;cursor:pointer;width:100%;border:0;background:transparent;text-align:right}
-.ohead .car{color:var(--muted);transition:transform .15s;font-size:13px}
+.ohead .car{color:var(--muted);transition:transform .15s;font-size:calc(13px*var(--fs))}
 .orow[open-row] .ohead .car{transform:rotate(-90deg)}
 .ohead .t1{display:flex;gap:10px;align-items:baseline;min-width:0;flex-wrap:wrap}
-.ohead .cust{font-weight:700;font-size:16px}
-.ohead .what{color:var(--muted);font-size:13.5px;grid-column:2/4;min-width:0}
-.stg{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.ohead .cust{font-weight:700;font-size:calc(16px*var(--fs))}
+.ohead .what{color:var(--muted);font-size:calc(13.5px*var(--fs));grid-column:2/4;min-width:0}
+.stg{font-size:calc(12px*var(--fs));font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
 .stg.s-prod{background:color-mix(in srgb,var(--steel2) 22%,transparent);color:var(--steel)}
 .stg.s-paint{background:color-mix(in srgb,#9b59b6 20%,transparent);color:#8e44ad}
 .stg.s-material{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .stg.s-ready{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent-ink)}
 .stg.s-delivered,.stg.s-closed{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;grid-column:2/4}
-.tag{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.tag{font-size:calc(11.5px*var(--fs));padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
 .tag.g{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .tag.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .tag.b{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);white-space:normal}
@@ -87,13 +88,13 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .tree summary::-webkit-details-marker{display:none}
 .tree summary::before{content:"◂";color:var(--muted);transition:transform .12s}
 .tree details[open]>summary::before{transform:rotate(-90deg)}
-.tree .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.tree .cnt{font-family:var(--mono);font-size:calc(12px*var(--fs));color:var(--muted);font-weight:500}
 .tree .ty{width:9px;height:9px;border-radius:2px}
 .tree details.none summary{color:var(--muted);font-weight:600}
 .titems{padding:0 10px 8px}
 .titem{display:grid;grid-template-columns:80px 1fr auto;gap:2px 10px;padding:7px 0;border-top:1px dashed var(--line);padding-inline-start:14px;position:relative}
 .titem::before{content:"";position:absolute;inset-inline-start:4px;top:0;bottom:0;border-inline-start:1px solid var(--line)}
-.titem .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.titem .d{font-family:var(--mono);font-size:calc(12px*var(--fs));color:var(--muted)}
 .titem .tt{font-weight:600;min-width:0;overflow-wrap:anywhere}
 .smartbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px}
 .s-cancelled{text-decoration:line-through;opacity:.7}
@@ -110,25 +111,25 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .qcard.cold{border-inline-start-color:#c0392b}.qcard.warm{border-inline-start-color:#e0a100}.qcard.new{border-inline-start-color:#1f9d55}
 .qcard .r1{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.qbtns{display:flex;flex-wrap:wrap;gap:6px}.qmsg textarea{width:100%;box-sizing:border-box;font:inherit}
 .titem .ted{grid-column:1/4;display:flex;gap:14px;justify-content:flex-end}
-.lnk{background:none;border:0;padding:2px 0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.lnk{background:none;border:0;padding:2px 0;color:var(--muted);font:inherit;font-size:calc(13px*var(--fs));text-decoration:underline;cursor:pointer}
 .lnk:hover{color:inherit}
 .tedit{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;padding:10px;margin:6px 0;border:1px solid var(--line);border-radius:10px;align-items:center}
 .tedit textarea,.tedit input,.tedit select{width:100%;box-sizing:border-box;font:inherit}
 .tedit .tbtns{grid-column:1/3;display:flex;gap:8px;justify-content:flex-end}
-.titem .by{font-weight:400;color:var(--muted);font-size:12px}
+.titem .by{font-weight:400;color:var(--muted);font-size:calc(12px*var(--fs))}
 @media (max-width:600px){.tedit{grid-template-columns:1fr}.tedit .tbtns{grid-column:1}}
-.titem .sn{grid-column:2/4;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.titem .sn{grid-column:2/4;font-size:calc(13px*var(--fs));color:var(--muted);overflow-wrap:anywhere}
 a{color:var(--steel2)}
 
 /* לוח */
 .lanes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
 .lane{background:var(--chip);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.lane h3{font-size:14px;display:flex;justify-content:space-between;padding:2px 4px}
+.lane h3{font-size:calc(14px*var(--fs));display:flex;justify-content:space-between;padding:2px 4px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;text-align:right;display:grid;gap:4px;border-inline-start:4px solid var(--line)}
 .card.miss{border-inline-start-color:var(--warn)} .card.late,.card.flag{border-inline-start-color:var(--bad)}
 .card .r1{display:flex;justify-content:space-between;gap:8px}
 .card .cust{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .what{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .what{font-size:calc(13px*var(--fs));color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* כרטיס צד */
 .scrim{position:fixed;inset:0;background:rgba(10,15,20,.45);z-index:20}
@@ -143,19 +144,19 @@ a{color:var(--steel2)}
 .stsel{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);max-width:170px}
 .cardhead{border:0;background:transparent;padding:0;text-align:right;display:grid;gap:4px;width:100%;cursor:pointer;color:inherit}
 .help .box{background:color-mix(in srgb,var(--steel2) 10%,var(--panel));border-color:color-mix(in srgb,var(--steel2) 35%,transparent);margin:0 0 10px}
-.stepper button{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:7px 2px;font-size:11.5px;line-height:1.2;color:var(--muted)}
+.stepper button{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:7px 2px;font-size:calc(11.5px*var(--fs));line-height:1.2;color:var(--muted)}
 .stepper button.done{background:color-mix(in srgb,var(--steel2) 18%,var(--panel));color:var(--ink)}
 .stepper button.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-.sec h3{font-size:14px;color:var(--steel2);margin-bottom:6px}
+.sec h3{font-size:calc(14px*var(--fs));color:var(--steel2);margin-bottom:6px}
 dl.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
-dl.kv dt{color:var(--muted);font-size:13px} dl.kv dd{margin:0;overflow-wrap:anywhere}
-.box{border-radius:8px;padding:8px 10px;font-size:14px;background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+dl.kv dt{color:var(--muted);font-size:calc(13px*var(--fs))} dl.kv dd{margin:0;overflow-wrap:anywhere}
+.box{border-radius:8px;padding:8px 10px;font-size:calc(14px*var(--fs));background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
 .box.b{background:color-mix(in srgb,var(--bad) 10%,var(--panel));border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 .edit{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;align-items:center}
 .edit input,.edit select,textarea{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-width:0;width:100%}
 textarea{min-height:60px}
 .log{display:grid;gap:6px}
-.log div{font-size:13.5px;border-inline-start:2px solid var(--line);padding-inline-start:8px}
+.log div{font-size:calc(13.5px*var(--fs));border-inline-start:2px solid var(--line);padding-inline-start:8px}
 .log small{color:var(--muted)}
 
 /* כניסה */
@@ -163,7 +164,7 @@ textarea{min-height:60px}
 .gatebox{background:var(--panel);border-radius:14px;padding:28px;width:min(380px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .gatebox .logo h1{color:var(--ink)} .gatebox .logo small{color:var(--muted)}
 .gatebox input{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.err{color:var(--bad);font-size:13px;min-height:1.2em}
+.err{color:var(--bad);font-size:calc(13px*var(--fs));min-height:1.2em}
 
 /* עוזר קולי */
 .fab{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:62px;height:62px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center}
@@ -175,13 +176,13 @@ textarea{min-height:60px}
 .chat .ch select{background:rgba(255,255,255,.15);border:0;border-radius:6px;color:#fff;padding:3px 6px}
 .chat .ch select option{color:#000}
 .chat .msgs{padding:10px;overflow-y:auto;display:grid;gap:8px;align-content:start;flex:1}
-.m{padding:8px 10px;border-radius:10px;font-size:14.5px;max-width:90%;white-space:pre-wrap}
+.m{padding:8px 10px;border-radius:10px;font-size:calc(14.5px*var(--fs));max-width:90%;white-space:pre-wrap}
 .m.u{background:var(--chip);justify-self:start}
 .m.a{background:color-mix(in srgb,var(--steel2) 14%,var(--panel));justify-self:end}
-.m.a small{display:block;color:var(--muted);font-size:11px}
+.m.a small{display:block;color:var(--muted);font-size:calc(11px*var(--fs))}
 .chat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
 .chat form input{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
-@media (max-width:600px){dl.kv,.edit{grid-template-columns:90px 1fr}.stepper button{font-size:10.5px}.ohead .cust{font-size:15px}}
+@media (max-width:600px){dl.kv,.edit{grid-template-columns:90px 1fr}.stepper button{font-size:calc(10.5px*var(--fs))}.ohead .cust{font-size:calc(15px*var(--fs))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -215,6 +216,7 @@ textarea{min-height:60px}
     <button class="ghost" id="btnUndo" type="button" hidden>↶ בטל</button>
     <button class="ghost" id="btnHelp" type="button" aria-label="הסבר על המסך">?</button>
     <span class="who" id="whoLbl"></span>
+    <button class="ghost" id="btnFs" type="button" aria-label="גודל טקסט">א+</button>
     <button class="ghost" id="btnSettings" type="button">הגדרות</button>
     <button class="ghost" id="btnOut" type="button">יציאה</button>
   </div></header>
@@ -259,6 +261,11 @@ const S={orders:[],quotes:[],leads:[],sups:[],sinv:[],tab:"list",kpi:"",pw:"",wh
 /* replaceChildren(null) מציג את הטקסט "null": כל הרינדור עובר דרך put() שמסנן ריקים */
 const put=(v,...c)=>v.replaceChildren(...c.flat(Infinity).filter(x=>x!=null&&x!==false));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* גודל טקסט: רגיל / גדול / גדול מאוד. ברירת המחדל "גדול", נשמר לכל מכשיר בנפרד */
+const FS_STEPS=[[1,"רגיל"],[1.15,"גדול"],[1.3,"גדול מאוד"]];
+function setFs(v){document.documentElement.style.setProperty("--fs",v);const st=FS_STEPS.find(x=>x[0]===v)||FS_STEPS[1];document.getElementById("btnFs").title="גודל טקסט: "+st[1]+" (לחץ לשינוי)"}
+(function(){let v=parseFloat(store.get("lsm_fs"));if(!FS_STEPS.some(x=>x[0]===v))v=1.15;setFs(v);
+  document.getElementById("btnFs").onclick=()=>{const i=FS_STEPS.findIndex(x=>x[0]===parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs")));const nx=FS_STEPS[(i+1)%FS_STEPS.length];store.set("lsm_fs",String(nx[0]));setFs(nx[0]);if(typeof toast==="function")toast("גודל טקסט: "+nx[1])}})();
 const API="https://script.google.com/macros/s/AKfycbwbvfR_0w_VCmqap5lHR8jzguIIwoT4zrXtU9zQUtR15kj4TnSOQ2SpsyDOoQ1jt-4/exec";
 const IN_GOOGLE=!!(window.google&&google.script&&google.script.run);
 /* אנדרואיד: אפליקציית Gmail תופסת קישורי mail.google.com ופותחת את תיבת הדואר במקום את המייל עצמו. מכריחים פתיחה בדפדפן Chrome, שם הקישור מגיע לשרשור. */
@@ -308,7 +315,7 @@ const daysSince=d=>{const t=/^\d{4}-\d{2}-\d{2}$/.test(d||"")?new Date(d+"T00:00
 const fmt=d=>{if(!d)return "";const t=new Date(/^\d{4}-\d{2}-\d{2}$/.test(d)?d+"T00:00:00":d);return isNaN(t)?d:t.toLocaleDateString("he-IL",{day:"2-digit",month:"2-digit",year:"2-digit"})};
 const needsFix=o=>/ספסל|אשפתון|עמוד|מתקן|ערבה|כנרת|נירית|ברצלונה|כליל|פרגולה|מקל סבא|פיקניק|קקל|301|402|505|602|דוגלי|לוח מודעות/.test((o.model||"")+" "+(o.desc||""));
 const needsColor=o=>!/שקיות|נירוסטה|קורטן|ברזי|תחזוקת|שקית/.test((o.model||"")+" "+(o.desc||""));
-function missing(o){const m=[];if(!o.model&&!o.desc)m.push("מוצר");if(!o.qty)m.push("כמות");if(needsColor(o)&&!o.color)m.push("צבע");if(needsFix(o)&&!o.fixing)m.push("קיבוע");if(!o.delivery)m.push("הובלה / איסוף");if(/הובלה|משלוח/.test(o.delivery||"")&&!o.address)m.push("כתובת");if(!o.contact&&!o.phone)m.push("איש קשר");return m}
+function missing(o){const m=[];if(OPS(o).manual==="task")return m;if(!o.model&&!o.desc)m.push("מוצר");if(!o.qty)m.push("כמות");if(needsColor(o)&&!o.color)m.push("צבע");if(needsFix(o)&&!o.fixing)m.push("קיבוע");if(!o.delivery)m.push("הובלה / איסוף");if(/הובלה|משלוח/.test(o.delivery||"")&&!o.address)m.push("כתובת");if(!o.contact&&!o.phone)m.push("איש קשר");return m}
 const isLate=o=>OPEN.includes(o.stage)&&(daysSince(o.date)||0)>(+o.leadDays||63);
 const sup=o=>(o.suppliers||[]).map(s=>s.name).join(", ");
 function ral(c){if(!c)return null;const m=String(c).match(/\b(\d{3,4})\b/);const hx=m&&RAL[m[1]];return el("span",{class:"tag"},hx?el("span",{class:"sw",style:"background:"+hx}):null,c)}
@@ -428,7 +435,7 @@ function qMsg(o){const q=qInfo(o);
   "\nאישור עד "+q.dls+" יאפשר לנו לשבץ את העבודה בסבב הייצור הקרוב. אם צריך שינוי במידות, בצבע או בכמות – נעדכן את ההצעה מיד.\n"+(q.pub?"להתקדמות נשמח לקבל הזמנת רכש / אישור חתום.":"להתקדמות: אישור ההצעה ומקדמה של 35%"+(q.dep?" (כ-"+q.dep.toLocaleString("he-IL")+" ₪)":"")+", ומיד נכניס את העבודה לייצור.")+"\nתודה,\nיניב כהן | ל.ש.מ מתכות | 03-9613415"}
 function qMsgHtml(o){const q=qInfo(o),e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const p="margin:0 0 12px 0;";
-  return '<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222;text-align:right">'+
+  return '<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:calc(15px*var(--fs));line-height:1.6;color:#222;text-align:right">'+
   '<p style="'+p+'">שלום'+(q.first?" "+e(q.first):"")+',</p>'+
   (q.repTxt?'<p style="'+p+'">בהמשך לתשובתך על הצעת המחיר ששלחנו ב-'+e(fmt(o.date))+' – רציתי לבדוק אם הספקתם לבחון אותה ואם אפשר להתקדם.</p>'
           :'<p style="'+p+'">רציתי לוודא שהצעת המחיר ששלחנו ב-'+e(fmt(o.date))+' התקבלה, ולשאול אם תרצו להתקדם.</p>')+
@@ -442,7 +449,12 @@ function qMsgHtml(o){const q=qInfo(o),e=t=>String(t).replace(/[&<>"]/g,c=>({"&":
 async function copyRich(html,text){try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);return true}}catch(e){}
   try{const d=document.createElement("div");d.contentEditable="true";d.innerHTML=html;d.style.cssText="position:fixed;left:-9999px;top:0";document.body.append(d);const r=document.createRange();r.selectNodeContents(d);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);const ok=document.execCommand("copy");sel.removeAllRanges();d.remove();return ok}catch(e){return false}}
 function toast(t){const d=el("div",{class:"toast"},t);document.body.append(d);setTimeout(()=>d.remove(),6000)}
-function waLink(ph,txt){ph=String(ph||"").replace(/\D/g,"");if(!/^05\d{8}$/.test(ph))return null;return "https://wa.me/972"+ph.slice(1)+"?text="+encodeURIComponent(txt)}
+/* נייד ישראלי בפורמט של וואטסאפ (9725XXXXXXXX) מכל כתיב: 05X-XXXXXXX, +972-5X, 5XXXXXXXX בלי 0, "XXXXXXX 05X" כמו ברווחית, או כמה מספרים בשדה. null כשאין נייד תקין (למשל חסרה קידומת) */
+function waNum(ph){const raw=String(ph||"");for(const p of [raw].concat(raw.split(/[,;\/|]|\s+או\s+/))){const d=p.replace(/\D/g,"");let m;
+    if(/^9725\d{8}$/.test(d))return d;if(/^05\d{8}$/.test(d))return "972"+d.slice(1);if(/^5\d{8}$/.test(d))return "972"+d;
+    if(m=d.match(/^(\d{7})(05\d)$/))return "972"+m[2].slice(1)+m[1]}
+  return null}
+function waLink(ph,txt){const n=waNum(ph);return n?"https://wa.me/"+n+(txt?"?text="+encodeURIComponent(txt):""):null}
 function qCard(o){const days=dAgo(o.date),msg=qMsg(o),wa=waLink(o.phone,msg),qThread=(o.links||[]).find(l=>!l.hidden&&l.type==="email"&&/^מייל הצעת מחיר/.test(l.title||"")&&l.url),mail=o.email||((qThread&&qThread.title.match(/נשלח ל-(\S+@\S+)/))||[])[1]||"";
   const ccs=[...new Set((String(o.moreContacts||"")+" "+String(o.email||"")).match(/[\w.+-]+@[\w-]+\.[\w.-]+/g)||[])].filter(x=>x.toLowerCase()!==mail.toLowerCase());
   const mailto="https://mail.google.com/mail/?authuser=lesheminfo@gmail.com&view=cm&fs=1&to="+encodeURIComponent(mail)+(ccs.length?"&cc="+encodeURIComponent(ccs.join(",")):"")+"&su="+encodeURIComponent("הצעת מחיר "+o.num+" – ל.ש.מ מתכות")+"&body="+encodeURIComponent(msg);
@@ -577,10 +589,10 @@ function render0(){
       list.length?el("div",{class:"olist"},...list.map(row)):el("div",{class:"empty"},"אין הזמנות שמתאימות לסינון."),
       S.tab==="hist"?el("p",{class:"note"},"סופק = יש תעודת משלוח מלאה ברווחית. סגור = סופק ושולם, או נסגר בחשבונית וקבלה."):null].filter(Boolean))}
 }
-function tagsFor(o,withStage){const m=missing(o),late=isLate(o);return el("div",{class:"tags"},withStage?el("span",{class:"stg s-"+o.stage},stageL(o.stage)):null,ral(o.color),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),sup(o)?el("span",{class:"tag"},"ספק: "+sup(o)):null,o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null,late?el("span",{class:"tag b"},daysSince(o.date)+" ימים"):null,openTodos(o).length?el("span",{class:"tag w"},"נקודות פתוחות: "+openTodos(o).length):null,(OPS(o).close||{}).type==="remainder"?el("span",{class:"tag"},"נסגרה עם שארית"):null,OPEN.includes(o.stage)&&m.length?el("span",{class:"tag w"},"חסר: "+m.join(", ")):null,...(o.flags||[]).map(f=>el("span",{class:"tag b"},f)))}
+function tagsFor(o,withStage){const m=missing(o),late=isLate(o);return el("div",{class:"tags"},withStage?el("span",{class:"stg s-"+o.stage},stageL(o.stage)):null,ral(o.color),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),sup(o)?el("span",{class:"tag"},"ספק: "+sup(o)):null,o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null,OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,late?el("span",{class:"tag b"},daysSince(o.date)+" ימים"):null,openTodos(o).length?el("span",{class:"tag w"},"נקודות פתוחות: "+openTodos(o).length):null,(OPS(o).close||{}).type==="remainder"?el("span",{class:"tag"},"נסגרה עם שארית"):null,OPEN.includes(o.stage)&&m.length?el("span",{class:"tag w"},"חסר: "+m.join(", ")):null,...(o.flags||[]).map(f=>el("span",{class:"tag b"},f)))}
 function cls(o){return (!OPEN.includes(o.stage)?" hist":(o.flags||[]).length?" flag":isLate(o)?" late":missing(o).length?" miss":"")}
 function card(o){const nx=NEXT[o.stage];return el("div",{class:"card"+cls(o)},el("button",{class:"cardhead",type:"button",onclick:()=>openSheet(o.id)},el("div",{class:"r1"},el("span",{class:"cust"},o.customer||"ללא שם"),el("span",{class:"num"},o.num||"")),el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ")),tagsFor(o,false)),
-  el("div",{class:"acts"},nx?el("button",{class:"btn",type:"button",style:"padding:4px 10px;font-size:13px",onclick:()=>setStage(o,nx)},"← "+stageL(nx)):null,el("button",{class:"lnk",type:"button",onclick:()=>openSheet(o.id)},"כרטיס")))}
+  el("div",{class:"acts"},nx?el("button",{class:"btn",type:"button",style:"padding:4px 10px;font-size:calc(13px*var(--fs))",onclick:()=>setStage(o,nx)},"← "+stageL(nx)):null,el("button",{class:"lnk",type:"button",onclick:()=>openSheet(o.id)},"כרטיס")))}
 function row(o){const isOpen=S.open===o.id;
   return el("div",{class:"orow"+cls(o),"open-row":isOpen,"data-id":o.id},
     el("button",{class:"ohead",type:"button","aria-expanded":isOpen?"true":"false",onclick:e=>{const b=e.currentTarget,t0=b.getBoundingClientRect().top;S.open=isOpen?null:o.id;render();const nb=[...document.querySelectorAll(".ohead")].find(x=>x.closest(".orow")&&x.closest(".orow").dataset.id===o.id);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-t0)}},
@@ -624,7 +636,8 @@ const EMPTY={rivhit:o=>(o.flags||[]).some(f=>/לקוח אחר/.test(f))?"לא ק
   email:()=>"לא נמצאו מיילים על ההזמנה. אפשר להוסיף קישור ידנית.",whatsapp:()=>"אין טלפון של איש קשר. הוסף טלפון בכרטיס ההזמנה, ואז יופיע כאן קישור לצ'אט.",call:()=>"לא נמצאה שיחה מוקלטת עם איש הקשר של ההזמנה.",supplier:()=>"לא נרשמה הזמנה מספק.",ret:()=>"עדיין לא חזרה סחורה מהצבע להזמנה זו (לפי תעודות המשלוח של פלג ניא).",file:()=>"אין עדיין קבצים."};
 function tree(o,openAll,editable=true){const it=items(o),ph=o.phone?String(o.phone).replace(/\D/g,""):"";
   return el("div",{class:"tree"},...TYPES.map(T=>{const list=it.filter(i=>i.type===T.k).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-    const extra=T.k==="whatsapp"&&ph?[el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"פתח צ'אט עם "+(o.contact||ph)),el("a",{href:"https://wa.me/972"+ph.replace(/^0/,""),target:"_blank",rel:"noopener"},"וואטסאפ"))]:[];
+    const wn=waNum(o.phone),extra=T.k==="whatsapp"&&ph?[wn?el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"פתח צ'אט עם "+(o.contact||o.phone)),el("a",{href:"https://wa.me/"+wn,target:"_blank",rel:"noopener"},"וואטסאפ"))
+      :el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"הטלפון \""+o.phone+"\" אינו נייד מלא (חסרה קידומת כמו 054). תקן את הטלפון בכרטיס ההזמנה, ואז יופיע כאן קישור לוואטסאפ."))]:[];
     const d=el("details",{class:list.length?"":"none"},el("summary",{},el("span",{class:"ty",style:"background:"+T.c}),T.l,el("span",{class:"cnt"},list.length)),
       el("div",{class:"titems"},...list.map(i=>{const r=el("div",{class:"titem"},el("span",{class:"d"},fmt(i.date)),el("span",{class:"tt"},i.title||"",i.by?el("small",{class:"by"}," · עודכן ע\"י "+i.by):null),i.url?el("a",{href:i.url,target:"_blank",rel:"noopener"},T.k==="call"?"תמליל":T.k==="email"?"פתח מייל":"פתח"):el("span"),i.snippet?el("span",{class:"sn"},i.snippet):null,i.note?el("span",{class:"sn nt"},"הערה: "+i.note):null,
           editable&&(i._i!=null||i._s!=null||i._src!=null)?el("span",{class:"ted"},el("button",{type:"button",class:"lnk",onclick:e=>{e.preventDefault();r.replaceWith(editRow(o,i))}},"ערוך"),el("button",{type:"button",class:"lnk",onclick:e=>{e.preventDefault();removeItem(o,i)}},"הסר")):null);return r}),...extra,
@@ -724,7 +737,7 @@ function decideLists(){const today=isoL(new Date()),ago=plusDays(-45),snz=o=>OPS
   return {done,stale:open.filter(o=>!seemsDone(o)&&lastTouch(o)<=ago&&!openTodos(o).length),withT:S.orders.filter(o=>o.stage!=="cancelled"&&openTodos(o).length&&!snz(o))}}
 function decideCard(o,why){
   return el("div",{class:"qcard "+(why==="done"?"new":"warm")},
-    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},"הזמנה "+(o.num||"")+" · "+fmt(o.date)),el("span",{class:"stg s-"+o.stage},stageL(o.stage)),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
+    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},(o.num?"הזמנה "+o.num:OPS(o).manual==="task"?"משימה":"הזמנה")+" · "+fmt(o.date)),OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,el("span",{class:"stg s-"+o.stage},stageL(o.stage)),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
     el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ").slice(0,200)),
     why==="done"?el("div",{class:"box b"},...(o.flags||[]).filter(f=>SEEMS_DONE.test(f))):why==="stale"?el("div",{class:"note"},"ללא עדכון ידני "+dAgo(lastTouch(o))+" ימים"+(o.delivery?" · "+o.delivery:"")):null,
     openTodos(o).length?el("div",{class:"tags"},...openTodos(o).map(t=>el("span",{class:"tag w"},t.k+": "+t.t+(t.who?" ("+t.who+")":"")))):null,
@@ -768,10 +781,10 @@ function invFind(q,lim){q=String(q||"").trim();if(!q||!S.sinv.length)return [];
   const ws=q.split(/\s+/).map(norm).filter(Boolean);return ws.length?S.sinv.filter(o=>ws.every(w=>stem(w).some(y=>invHay(o).includes(y)))).slice(0,lim||200):[]}
 function invRow(o){const L=invLines(o),bad=L.filter(x=>BADST.test(x.st)).length;
   return el("button",{type:"button",class:"orow"+(bad?" flag":""),style:"text-align:right;width:100%;padding:10px 12px;display:grid;gap:3px",onclick:()=>{S.invSheet=o.id;drawInv()}},
-    el("div",{class:"t1",style:"display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"},el("b",{class:"num",style:"font-size:17px"},o.num),el("span",{class:"cust"},"חשבונית "+(o.customer||"ספק")),el("span",{class:"note"},fmt(o.date)),el("span",{style:"margin-inline-start:auto;font-weight:700"},o.orderTotal?o.orderTotal+" כולל מע\"מ":"")),
-    el("div",{class:"what",style:"color:var(--muted);font-size:13.5px"},L.length+" שורות"+(o.desc?" · עבור "+(o.desc.length>80?o.desc.slice(0,80).replace(/[;·\s]+[^;·]*$/,"")+" ועוד":o.desc):"")),
+    el("div",{class:"t1",style:"display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"},el("b",{class:"num",style:"font-size:calc(17px*var(--fs))"},o.num),el("span",{class:"cust"},"חשבונית "+(o.customer||"ספק")),el("span",{class:"note"},fmt(o.date)),el("span",{style:"margin-inline-start:auto;font-weight:700"},o.orderTotal?o.orderTotal+" כולל מע\"מ":"")),
+    el("div",{class:"what",style:"color:var(--muted);font-size:calc(13.5px*var(--fs))"},L.length+" שורות"+(o.desc?" · עבור "+(o.desc.length>80?o.desc.slice(0,80).replace(/[;·\s]+[^;·]*$/,"")+" ועוד":o.desc):"")),
     el("div",{class:"tags"},bad?el("span",{class:"tag b"},bad+" שורות לבדיקה"):el("span",{class:"tag g"},"ללא חריגות")))}
-function invBtn(no){return el("button",{class:"btn",type:"button",style:"padding:2px 8px;font-size:12.5px",onclick:()=>{const v=S.sinv.find(z=>String(z.num)===String(no));if(v){S.invSheet=v.id;drawInv()}}},"חשבונית "+no)}
+function invBtn(no){return el("button",{class:"btn",type:"button",style:"padding:2px 8px;font-size:calc(12.5px*var(--fs))",onclick:()=>{const v=S.sinv.find(z=>String(z.num)===String(no));if(v){S.invSheet=v.id;drawInv()}}},"חשבונית "+no)}
 function drawInv(){const o=S.sinv.find(x=>x.id===S.invSheet);if(!o)return closeSheet();const L=invLines(o),bad=L.filter(x=>BADST.test(x.st));
   const card=x=>el("div",{style:"border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:4px;"+(BADST.test(x.st)?"border-inline-start:4px solid var(--bad)":"")},
     el("div",{style:"display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"},el("b",{},(x.q?x.q+"× ":"")+x.d),el("span",{style:"margin-inline-start:auto;font-weight:700;white-space:nowrap"},nis2(x.u)+" ליח' = "+nis2(x.t))),
@@ -799,8 +812,8 @@ function invAnswer(t){const q=String(t||"");if(!S.sinv.length)return null;
   return null}
 function supRow(o){const L=supLines(o).filter(x=>x.t||x.u),fo=supFor(o);
   return el("button",{type:"button",class:"orow",style:"text-align:right;width:100%;padding:10px 12px;display:grid;gap:3px",onclick:()=>{S.supSheet=o.id;drawSup()}},
-    el("div",{class:"t1",style:"display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"},el("b",{class:"num",style:"font-size:17px"},o.num),el("span",{class:"cust"},o.customer||"ספק"),el("span",{class:"note"},fmt(o.date)),el("span",{style:"margin-inline-start:auto;font-weight:700"},o.orderTotal?o.orderTotal+" כולל מע\"מ":"ללא מחיר")),
-    el("div",{class:"what",style:"color:var(--muted);font-size:13.5px"},supLines(o).slice(0,3).map(x=>(x.q&&x.q!=="1"?x.q+"× ":"")+x.d).join(" · ").slice(0,160)||"אין שורות"),
+    el("div",{class:"t1",style:"display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"},el("b",{class:"num",style:"font-size:calc(17px*var(--fs))"},o.num),el("span",{class:"cust"},o.customer||"ספק"),el("span",{class:"note"},fmt(o.date)),el("span",{style:"margin-inline-start:auto;font-weight:700"},o.orderTotal?o.orderTotal+" כולל מע\"מ":"ללא מחיר")),
+    el("div",{class:"what",style:"color:var(--muted);font-size:calc(13.5px*var(--fs))"},supLines(o).slice(0,3).map(x=>(x.q&&x.q!=="1"?x.q+"× ":"")+x.d).join(" · ").slice(0,160)||"אין שורות"),
     fo.length?el("div",{class:"tags"},...fo.slice(0,3).map(t=>el("span",{class:"tag"},t))):null)}
 function supStrip(q){if(!q||q.length<3)return null;const m=supFind(q,6),iv=invFind(q,3);if(!m.length&&!iv.length)return null;
   const ob=m.length?[el("b",{},"הזמנות ספק שמתאימות ל-'"+q+"'"),...m.slice(0,4).map(supRow)]:[],ib=iv.length?[el("b",{},"חשבוניות ספק שמתאימות"),...iv.map(invRow)]:[];
@@ -830,7 +843,7 @@ function renderSups(v,q){const view=S.supView||"orders",exc=invExc();
     el("p",{class:"note"},"מקור: הזמנות רכש ברווחית (סוג 13). המחיר כולל מע\"מ בסכום ההזמנה, ולפניו בפירוט. חשבוניות הספק נקראות מהמייל ומהדרייב (לשונית 'חשבוניות')."))}
 function supTxt(o){const L=supLines(o);return "הזמנת ספק "+o.num+" · ספק: "+(o.customer||"")+" · תאריך: "+(o.date||"")+" · "+L.map(x=>(x.q&&x.q!=="1"?x.q+"× ":"")+x.d+(x.u?" ב-"+nis2(x.u):"")+(x.t?" = "+nis2(x.t):"")).join("; ")+" · "+String(o.prodNotes||"")+(supFor(o).length?" · עבור: "+supFor(o).join(", "):"")}
 function drawSup(){const o=S.sups.find(x=>x.id===S.supSheet);if(!o)return closeSheet();const L=supLines(o),nov=supNov(o),tot=money(o),fo=supFor(o);
-  const tbl=el("table",{style:"width:100%;border-collapse:collapse;font-size:14px"},el("thead",{},el("tr",{},...["כמות","מה הוזמן","מחיר ליחידה","סה\"כ"].map((h,i)=>el("th",{style:"text-align:"+(i>1?"left":"right")+";padding:4px 6px;border-bottom:2px solid var(--line);font-size:12px;color:var(--muted)"},h)))),
+  const tbl=el("table",{style:"width:100%;border-collapse:collapse;font-size:calc(14px*var(--fs))"},el("thead",{},el("tr",{},...["כמות","מה הוזמן","מחיר ליחידה","סה\"כ"].map((h,i)=>el("th",{style:"text-align:"+(i>1?"left":"right")+";padding:4px 6px;border-bottom:2px solid var(--line);font-size:calc(12px*var(--fs));color:var(--muted)"},h)))),
     el("tbody",{},...L.flatMap(x=>[el("tr",{},el("td",{style:"padding:5px 6px;border-bottom:"+(x.inv||x.dn?"0":"1px solid var(--line)")+";white-space:nowrap"},x.q&&x.q!=="0"?x.q:""),el("td",{style:"padding:5px 6px;border-bottom:"+(x.inv||x.dn?"0":"1px solid var(--line)")},x.d,x.who?el("div",{class:"note"},"עבור: "+x.who):(x.ref?el("div",{class:"note"},"הפניה: "+x.ref):null)),el("td",{style:"padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap"},x.u?nis2(x.u):""),el("td",{style:"padding:5px 6px;border-bottom:"+(x.inv||x.dn?"0":"1px solid var(--line)")+";text-align:left;white-space:nowrap;font-weight:600"},x.t?nis2(x.t):"")),
       x.inv||x.dn||isPaintSup(o)?el("tr",{},el("td",{colspan:4,style:"padding:0 6px 8px;border-bottom:1px solid var(--line)"},el("div",{style:"padding:6px 8px;border-radius:8px;background:var(--chip);display:grid;gap:4px"},
         x.dn?el("div",{class:"note"},el("span",{class:"tag g"},"חזר מהצבע"),` ${x.dq||x.q}× ב-${fmt(x.dnd)} · תעודת משלוח ${x.dn}`):(isPaintSup(o)&&!x.inv?el("div",{class:"note"},el("span",{class:"tag w"},"עדיין בצבע"),` לא נמצאה תעודת משלוח של הספק לשורה זו`):null),
@@ -870,12 +883,25 @@ function dCard(o,mode){const R=rets(o).sort((a,b)=>(b.date||"").localeCompare(a.
     el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:baseline"},el("b",{},(l.qty?l.qty+"× ":"")+(l.desc||"")),el("span",{class:"note num"},fmt(l.date)),l.approx?el("span",{class:"tag w"},"לפי החשבונית"):el("span",{class:"tag g"},"ת.מ "+l.dn),l.note?el("span",{class:"tag"},l.note):null,el("span",{class:"sp"}),el("button",{class:"lnk",type:"button",onclick:()=>{put(mvBox,mvForm(l));mvBox.hidden=false}},"לא שייך לכאן?")),
     (l.work||[]).length?el("div",{style:"display:flex;gap:6px;flex-wrap:wrap"},...(l.work||[]).map(j=>{const d=retDone(l,j);return el("label",{class:"tchip"+(d?"":" hot"),style:"cursor:pointer;gap:6px;padding:3px 10px"+(d?";opacity:.7":"")},el("input",{type:"checkbox",checked:d||null,onchange:()=>toggle(l,j)}),el("span",{style:d?"text-decoration:line-through":""},j),d?el("small",{class:"note"},l.wdone[j].by||""):null)})):el("span",{class:"tag g"},"ניתן לספק"));
   return el("div",{class:"qcard "+(mode==="ready"?"new":open?"warm":"")},
-    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},"הזמנה "+(o.num||"")+" · "+fmt(o.date)),el("span",{class:"stg s-"+o.stage},stageL(o.stage)),el("span",{class:"tag",title:OPS(o).region?"נקבע ידנית":"לפי הכתובת"},reg),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
+    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},(o.num?"הזמנה "+o.num:OPS(o).manual==="task"?"משימה":"הזמנה")+" · "+fmt(o.date)),OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,el("span",{class:"stg s-"+o.stage},stageL(o.stage)),el("span",{class:"tag",title:OPS(o).region?"נקבע ידנית":"לפי הכתובת"},reg),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
     el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ").slice(0,200)),
     el("div",{class:"note"},[o.address&&("כתובת: "+o.address),o.contact,o.phone,o.fixing&&("קיבוע: "+o.fixing),o.promised&&("הובטח: "+fmt(o.promised))].filter(Boolean).join(" · ")||"אין כתובת – להשלים ב'הובלה / התקנה'"),
     R.length?el("div",{style:"display:grid;gap:6px"},el("div",{class:"note"},el("b",{},"חזר מהצבע"),mode==="ready"?"":" – מה לעשות לפני אספקה:"),...R.map(retRow),mvBox):null,
     AP.length?el("div",{class:"box"},el("b",{},"עדיין בצבע: "),AP.map(({s,x})=>(x.q&&x.q!=="1"?x.q+"× ":"")+x.d+" (הזמנת ספק "+s.num+" מ-"+fmt(s.date)+")").join("; ")):null,
     actBar(o))}
+/* רישום ידני: משימת אספקה (נכנסת ישר ל"מוכן לאספקה") או הזמנה שעוד אין לה מסמך ברווחית (נכנסת כ"התקבלה") */
+function newTaskForm(){const ins={},today=isoL(new Date());
+  const kind=el("select",{id:"ntKind"},el("option",{value:"task"},"משימת אספקה – לשלוח / למסור משהו"),el("option",{value:"order"},"הזמנה שעוד לא נרשמה ברווחית"));
+  const dl=el("select",{id:"ntDeliv"},...["","הובלה","הובלה והתקנה","משלוח","איסוף עצמי"].map(x=>el("option",{value:x},x||"לא צוין")));
+  const F=[["customer","למי (לקוח / אדם) *"],["desc","מה צריך לספק *"],["qty","כמות"],["address","כתובת"],["contact","איש קשר"],["phone","טלפון"],["promised","עד מתי"],["prodNotes","הערה"]];
+  const err=el("div",{class:"err"});
+  const box=el("div",{class:"tedit"},el("label",{for:"ntKind"},"סוג"),kind,...F.flatMap(([k,l])=>{ins[k]=el("input",Object.assign({id:"nt_"+k},k==="promised"?{type:"date"}:k==="phone"?{inputmode:"tel",placeholder:"054-1234567"}:{}));return[el("label",{for:"nt_"+k},l),ins[k]]}),el("label",{for:"ntDeliv"},"אספקה"),dl,
+    el("div",{class:"tbtns"},err,el("button",{class:"btn primary",type:"button",onclick:async e=>{const o={stage:kind.value==="task"?"ready":"new",date:today,delivery:dl.value,ops:{manual:kind.value,by:S.who}};F.forEach(([k])=>o[k]=ins[k].value.trim());
+      if(!o.customer||!o.desc){err.textContent="חסר: למי, ומה צריך לספק.";return}
+      const b=e.currentTarget;b.disabled=true;
+      try{const n=await run("addOrder",S.pw,o,S.who);putRow(n);S.newTask=false;if(kind.value==="task"){S.dView="ready";S.dReg=""}render();toast(kind.value==="task"?"המשימה נוספה ל'מוכן לאספקה'":"ההזמנה נוספה לעץ ההזמנות")}
+      catch(x){b.disabled=false;err.textContent="השמירה נכשלה: "+x.message}}},"שמור"),el("button",{class:"btn",type:"button",onclick:()=>{S.newTask=false;render()}},"ביטול")));
+  return box}
 function moveRet(o,l,num){num=String(num||"").replace(/^0+/,"");const t=num&&S.orders.find(x=>x.id!==o.id&&(String(x.num).replace(/^0+/,"")===num||String(x.rivhitNum||"").replace(/^0+/,"")===num));if(!t){toast("לא נמצאה הזמנה "+num);return}
   const what=(l.qty?l.qty+"× ":"")+(l.desc||"");
   save(o,{links:(o.links||[]).map(x=>x===l?Object.assign({},x,{k:lkey(x),hidden:true,by:S.who,note:"הועבר להזמנה "+t.num}):x)},"חזר מהצבע – הועבר להזמנה "+t.num+" ("+(t.customer||"")+"): "+what);
@@ -893,9 +919,10 @@ function renderDeliv(v,q){let W=dWork(),Rd=dReady(),Pt=dPaint();const hit=o=>!q|
   const body=view==="work"?[el("div",{class:"smartbar"},el("b",{},W.length+" הזמנות חזרו מהצבע ומחכות לעבודה"),el("span",{class:"note"},"לפי תעודות המשלוח של פלג ניא. סמן ✓ כשהעבודה בוצעה; כשהכול בוצע ההזמנה עוברת ל'מוכן לאספקה'. 'לא שייך לכאן?' מעביר פריט להזמנה אחרת או למלאי.")),
       ...(W.length?W.map(o=>dCard(o,"work")):[el("div",{class:"empty"},"אין סחורה שחזרה מהצבע וממתינה לעבודה.")])]
     :view==="ready"?[el("div",{class:"smartbar"},el("b",{},Rd.length+" הזמנות מוכנות לאספקה"),el("span",{class:"note"},"לפי אזור משלוח: בחר אזור, ראה מה מוכן ולאן. אפשר לשלב כמה הזמנות בהובלה אחת. האזור נקבע מהכתובת – לתיקון: 'הובלה / התקנה'.")),regChips,
-      ...(shown.length?shown.map(([r,L])=>el("div",{},el("div",{class:"note",style:"margin:8px 0 4px;font-weight:700;font-size:15px"},r+" · "+L.length+(L.length>1?" הזמנות":" הזמנה")),...L.sort((a,b)=>(a.address||"").localeCompare(b.address||"","he")).map(o=>dCard(o,"ready")))):[el("div",{class:"empty"},reg?"אין הזמנות מוכנות ב"+reg+".":"אין הזמנות מוכנות לאספקה.")])]
+      ...(shown.length?shown.map(([r,L])=>el("div",{},el("div",{class:"note",style:"margin:8px 0 4px;font-weight:700;font-size:calc(15px*var(--fs))"},r+" · "+L.length+(L.length>1?" הזמנות":" הזמנה")),...L.sort((a,b)=>(a.address||"").localeCompare(b.address||"","he")).map(o=>dCard(o,"ready")))):[el("div",{class:"empty"},reg?"אין הזמנות מוכנות ב"+reg+".":"אין הזמנות מוכנות לאספקה.")])]
     :[el("div",{class:"smartbar"},el("b",{},Pt.length+" הזמנות עדיין בצבע"),el("span",{class:"note"},"ממתינות לחזרה מפלג ניא, לפי הזמנות הספק ברווחית.")),...(Pt.length?Pt.map(o=>dCard(o,"paint")):[el("div",{class:"empty"},"אין הזמנות בצבע."),])];
-  put(v,seg,...body,el("p",{class:"note"},"כללי העבודה אחרי צבע: אשפתונים – פח פנימי; פח מגשים / בורגר ראנץ – דלת; ספסלים – פלטות; אדניות – ניתן לספק, ואם בהזמנת הלקוח כתוב איטום – לאטום."))}
+  const addBar=el("div",{style:"display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0"},el("button",{class:"btn primary",type:"button",onclick:()=>{S.newTask=!S.newTask;render()}},"+ משימת אספקה / הזמנה ידנית"),el("span",{class:"note"},"לדברים שאין להם מסמך ברווחית: פקק שנפל, חלק חילוף, משהו שהבטחת לשלוח."));
+  put(v,seg,addBar,S.newTask?newTaskForm():null,...body,el("p",{class:"note"},"כללי העבודה אחרי צבע: אשפתונים – פח פנימי; פח מגשים / בורגר ראנץ – דלת; ספסלים – פלטות; אדניות – ניתן לספק, ואם בהזמנת הלקוח כתוב איטום – לאטום."))}
 function retAnswer(t){const q=String(t||"");
   if(/חזר(?:ו|ה)?\s*מ(?:ה)?(?:צבע|מצבעה)|הגיע(?:ו|ה)?\s+מ(?:פלג|המצבעה)|מה\s+(?:צריך|נשאר)\s+ל(?:הרכיב|עשות|אטום)|לפני\s+(?:ה)?אספקה/.test(q)){const W=dWork();clearSel();S.tab="deliv";S.dView="work";render();
     const head=W.length?W.length+" הזמנות חזרו מהצבע ומחכות לעבודה: "+W.slice(0,4).map(o=>o.customer).join(", "):"אין כרגע סחורה שחזרה מהצבע וממתינה לעבודה";
