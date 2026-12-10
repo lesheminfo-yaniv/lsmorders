@@ -315,7 +315,7 @@ const daysSince=d=>{const t=/^\d{4}-\d{2}-\d{2}$/.test(d||"")?new Date(d+"T00:00
 const fmt=d=>{if(!d)return "";const t=new Date(/^\d{4}-\d{2}-\d{2}$/.test(d)?d+"T00:00:00":d);return isNaN(t)?d:t.toLocaleDateString("he-IL",{day:"2-digit",month:"2-digit",year:"2-digit"})};
 const needsFix=o=>/ספסל|אשפתון|עמוד|מתקן|ערבה|כנרת|נירית|ברצלונה|כליל|פרגולה|מקל סבא|פיקניק|קקל|301|402|505|602|דוגלי|לוח מודעות/.test((o.model||"")+" "+(o.desc||""));
 const needsColor=o=>!/שקיות|נירוסטה|קורטן|ברזי|תחזוקת|שקית/.test((o.model||"")+" "+(o.desc||""));
-function missing(o){const m=[];if(!o.model&&!o.desc)m.push("מוצר");if(!o.qty)m.push("כמות");if(needsColor(o)&&!o.color)m.push("צבע");if(needsFix(o)&&!o.fixing)m.push("קיבוע");if(!o.delivery)m.push("הובלה / איסוף");if(/הובלה|משלוח/.test(o.delivery||"")&&!o.address)m.push("כתובת");if(!o.contact&&!o.phone)m.push("איש קשר");return m}
+function missing(o){const m=[];if(OPS(o).manual==="task")return m;if(!o.model&&!o.desc)m.push("מוצר");if(!o.qty)m.push("כמות");if(needsColor(o)&&!o.color)m.push("צבע");if(needsFix(o)&&!o.fixing)m.push("קיבוע");if(!o.delivery)m.push("הובלה / איסוף");if(/הובלה|משלוח/.test(o.delivery||"")&&!o.address)m.push("כתובת");if(!o.contact&&!o.phone)m.push("איש קשר");return m}
 const isLate=o=>OPEN.includes(o.stage)&&(daysSince(o.date)||0)>(+o.leadDays||63);
 const sup=o=>(o.suppliers||[]).map(s=>s.name).join(", ");
 function ral(c){if(!c)return null;const m=String(c).match(/\b(\d{3,4})\b/);const hx=m&&RAL[m[1]];return el("span",{class:"tag"},hx?el("span",{class:"sw",style:"background:"+hx}):null,c)}
@@ -449,7 +449,12 @@ function qMsgHtml(o){const q=qInfo(o),e=t=>String(t).replace(/[&<>"]/g,c=>({"&":
 async function copyRich(html,text){try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);return true}}catch(e){}
   try{const d=document.createElement("div");d.contentEditable="true";d.innerHTML=html;d.style.cssText="position:fixed;left:-9999px;top:0";document.body.append(d);const r=document.createRange();r.selectNodeContents(d);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);const ok=document.execCommand("copy");sel.removeAllRanges();d.remove();return ok}catch(e){return false}}
 function toast(t){const d=el("div",{class:"toast"},t);document.body.append(d);setTimeout(()=>d.remove(),6000)}
-function waLink(ph,txt){ph=String(ph||"").replace(/\D/g,"");if(!/^05\d{8}$/.test(ph))return null;return "https://wa.me/972"+ph.slice(1)+"?text="+encodeURIComponent(txt)}
+/* נייד ישראלי בפורמט של וואטסאפ (9725XXXXXXXX) מכל כתיב: 05X-XXXXXXX, +972-5X, 5XXXXXXXX בלי 0, "XXXXXXX 05X" כמו ברווחית, או כמה מספרים בשדה. null כשאין נייד תקין (למשל חסרה קידומת) */
+function waNum(ph){const raw=String(ph||"");for(const p of [raw].concat(raw.split(/[,;\/|]|\s+או\s+/))){const d=p.replace(/\D/g,"");let m;
+    if(/^9725\d{8}$/.test(d))return d;if(/^05\d{8}$/.test(d))return "972"+d.slice(1);if(/^5\d{8}$/.test(d))return "972"+d;
+    if(m=d.match(/^(\d{7})(05\d)$/))return "972"+m[2].slice(1)+m[1]}
+  return null}
+function waLink(ph,txt){const n=waNum(ph);return n?"https://wa.me/"+n+(txt?"?text="+encodeURIComponent(txt):""):null}
 function qCard(o){const days=dAgo(o.date),msg=qMsg(o),wa=waLink(o.phone,msg),qThread=(o.links||[]).find(l=>!l.hidden&&l.type==="email"&&/^מייל הצעת מחיר/.test(l.title||"")&&l.url),mail=o.email||((qThread&&qThread.title.match(/נשלח ל-(\S+@\S+)/))||[])[1]||"";
   const ccs=[...new Set((String(o.moreContacts||"")+" "+String(o.email||"")).match(/[\w.+-]+@[\w-]+\.[\w.-]+/g)||[])].filter(x=>x.toLowerCase()!==mail.toLowerCase());
   const mailto="https://mail.google.com/mail/?authuser=lesheminfo@gmail.com&view=cm&fs=1&to="+encodeURIComponent(mail)+(ccs.length?"&cc="+encodeURIComponent(ccs.join(",")):"")+"&su="+encodeURIComponent("הצעת מחיר "+o.num+" – ל.ש.מ מתכות")+"&body="+encodeURIComponent(msg);
@@ -584,7 +589,7 @@ function render0(){
       list.length?el("div",{class:"olist"},...list.map(row)):el("div",{class:"empty"},"אין הזמנות שמתאימות לסינון."),
       S.tab==="hist"?el("p",{class:"note"},"סופק = יש תעודת משלוח מלאה ברווחית. סגור = סופק ושולם, או נסגר בחשבונית וקבלה."):null].filter(Boolean))}
 }
-function tagsFor(o,withStage){const m=missing(o),late=isLate(o);return el("div",{class:"tags"},withStage?el("span",{class:"stg s-"+o.stage},stageL(o.stage)):null,ral(o.color),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),sup(o)?el("span",{class:"tag"},"ספק: "+sup(o)):null,o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null,late?el("span",{class:"tag b"},daysSince(o.date)+" ימים"):null,openTodos(o).length?el("span",{class:"tag w"},"נקודות פתוחות: "+openTodos(o).length):null,(OPS(o).close||{}).type==="remainder"?el("span",{class:"tag"},"נסגרה עם שארית"):null,OPEN.includes(o.stage)&&m.length?el("span",{class:"tag w"},"חסר: "+m.join(", ")):null,...(o.flags||[]).map(f=>el("span",{class:"tag b"},f)))}
+function tagsFor(o,withStage){const m=missing(o),late=isLate(o);return el("div",{class:"tags"},withStage?el("span",{class:"stg s-"+o.stage},stageL(o.stage)):null,ral(o.color),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),sup(o)?el("span",{class:"tag"},"ספק: "+sup(o)):null,o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null,OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,late?el("span",{class:"tag b"},daysSince(o.date)+" ימים"):null,openTodos(o).length?el("span",{class:"tag w"},"נקודות פתוחות: "+openTodos(o).length):null,(OPS(o).close||{}).type==="remainder"?el("span",{class:"tag"},"נסגרה עם שארית"):null,OPEN.includes(o.stage)&&m.length?el("span",{class:"tag w"},"חסר: "+m.join(", ")):null,...(o.flags||[]).map(f=>el("span",{class:"tag b"},f)))}
 function cls(o){return (!OPEN.includes(o.stage)?" hist":(o.flags||[]).length?" flag":isLate(o)?" late":missing(o).length?" miss":"")}
 function card(o){const nx=NEXT[o.stage];return el("div",{class:"card"+cls(o)},el("button",{class:"cardhead",type:"button",onclick:()=>openSheet(o.id)},el("div",{class:"r1"},el("span",{class:"cust"},o.customer||"ללא שם"),el("span",{class:"num"},o.num||"")),el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ")),tagsFor(o,false)),
   el("div",{class:"acts"},nx?el("button",{class:"btn",type:"button",style:"padding:4px 10px;font-size:calc(13px*var(--fs))",onclick:()=>setStage(o,nx)},"← "+stageL(nx)):null,el("button",{class:"lnk",type:"button",onclick:()=>openSheet(o.id)},"כרטיס")))}
@@ -631,7 +636,8 @@ const EMPTY={rivhit:o=>(o.flags||[]).some(f=>/לקוח אחר/.test(f))?"לא ק
   email:()=>"לא נמצאו מיילים על ההזמנה. אפשר להוסיף קישור ידנית.",whatsapp:()=>"אין טלפון של איש קשר. הוסף טלפון בכרטיס ההזמנה, ואז יופיע כאן קישור לצ'אט.",call:()=>"לא נמצאה שיחה מוקלטת עם איש הקשר של ההזמנה.",supplier:()=>"לא נרשמה הזמנה מספק.",ret:()=>"עדיין לא חזרה סחורה מהצבע להזמנה זו (לפי תעודות המשלוח של פלג ניא).",file:()=>"אין עדיין קבצים."};
 function tree(o,openAll,editable=true){const it=items(o),ph=o.phone?String(o.phone).replace(/\D/g,""):"";
   return el("div",{class:"tree"},...TYPES.map(T=>{const list=it.filter(i=>i.type===T.k).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-    const extra=T.k==="whatsapp"&&ph?[el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"פתח צ'אט עם "+(o.contact||ph)),el("a",{href:"https://wa.me/972"+ph.replace(/^0/,""),target:"_blank",rel:"noopener"},"וואטסאפ"))]:[];
+    const wn=waNum(o.phone),extra=T.k==="whatsapp"&&ph?[wn?el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"פתח צ'אט עם "+(o.contact||o.phone)),el("a",{href:"https://wa.me/"+wn,target:"_blank",rel:"noopener"},"וואטסאפ"))
+      :el("div",{class:"titem"},el("span",{class:"d"}),el("span",{class:"tt"},"הטלפון \""+o.phone+"\" אינו נייד מלא (חסרה קידומת כמו 054). תקן את הטלפון בכרטיס ההזמנה, ואז יופיע כאן קישור לוואטסאפ."))]:[];
     const d=el("details",{class:list.length?"":"none"},el("summary",{},el("span",{class:"ty",style:"background:"+T.c}),T.l,el("span",{class:"cnt"},list.length)),
       el("div",{class:"titems"},...list.map(i=>{const r=el("div",{class:"titem"},el("span",{class:"d"},fmt(i.date)),el("span",{class:"tt"},i.title||"",i.by?el("small",{class:"by"}," · עודכן ע\"י "+i.by):null),i.url?el("a",{href:i.url,target:"_blank",rel:"noopener"},T.k==="call"?"תמליל":T.k==="email"?"פתח מייל":"פתח"):el("span"),i.snippet?el("span",{class:"sn"},i.snippet):null,i.note?el("span",{class:"sn nt"},"הערה: "+i.note):null,
           editable&&(i._i!=null||i._s!=null||i._src!=null)?el("span",{class:"ted"},el("button",{type:"button",class:"lnk",onclick:e=>{e.preventDefault();r.replaceWith(editRow(o,i))}},"ערוך"),el("button",{type:"button",class:"lnk",onclick:e=>{e.preventDefault();removeItem(o,i)}},"הסר")):null);return r}),...extra,
@@ -731,7 +737,7 @@ function decideLists(){const today=isoL(new Date()),ago=plusDays(-45),snz=o=>OPS
   return {done,stale:open.filter(o=>!seemsDone(o)&&lastTouch(o)<=ago&&!openTodos(o).length),withT:S.orders.filter(o=>o.stage!=="cancelled"&&openTodos(o).length&&!snz(o))}}
 function decideCard(o,why){
   return el("div",{class:"qcard "+(why==="done"?"new":"warm")},
-    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},"הזמנה "+(o.num||"")+" · "+fmt(o.date)),el("span",{class:"stg s-"+o.stage},stageL(o.stage)),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
+    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},(o.num?"הזמנה "+o.num:OPS(o).manual==="task"?"משימה":"הזמנה")+" · "+fmt(o.date)),OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,el("span",{class:"stg s-"+o.stage},stageL(o.stage)),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
     el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ").slice(0,200)),
     why==="done"?el("div",{class:"box b"},...(o.flags||[]).filter(f=>SEEMS_DONE.test(f))):why==="stale"?el("div",{class:"note"},"ללא עדכון ידני "+dAgo(lastTouch(o))+" ימים"+(o.delivery?" · "+o.delivery:"")):null,
     openTodos(o).length?el("div",{class:"tags"},...openTodos(o).map(t=>el("span",{class:"tag w"},t.k+": "+t.t+(t.who?" ("+t.who+")":"")))):null,
@@ -877,12 +883,25 @@ function dCard(o,mode){const R=rets(o).sort((a,b)=>(b.date||"").localeCompare(a.
     el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:baseline"},el("b",{},(l.qty?l.qty+"× ":"")+(l.desc||"")),el("span",{class:"note num"},fmt(l.date)),l.approx?el("span",{class:"tag w"},"לפי החשבונית"):el("span",{class:"tag g"},"ת.מ "+l.dn),l.note?el("span",{class:"tag"},l.note):null,el("span",{class:"sp"}),el("button",{class:"lnk",type:"button",onclick:()=>{put(mvBox,mvForm(l));mvBox.hidden=false}},"לא שייך לכאן?")),
     (l.work||[]).length?el("div",{style:"display:flex;gap:6px;flex-wrap:wrap"},...(l.work||[]).map(j=>{const d=retDone(l,j);return el("label",{class:"tchip"+(d?"":" hot"),style:"cursor:pointer;gap:6px;padding:3px 10px"+(d?";opacity:.7":"")},el("input",{type:"checkbox",checked:d||null,onchange:()=>toggle(l,j)}),el("span",{style:d?"text-decoration:line-through":""},j),d?el("small",{class:"note"},l.wdone[j].by||""):null)})):el("span",{class:"tag g"},"ניתן לספק"));
   return el("div",{class:"qcard "+(mode==="ready"?"new":open?"warm":"")},
-    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},"הזמנה "+(o.num||"")+" · "+fmt(o.date)),el("span",{class:"stg s-"+o.stage},stageL(o.stage)),el("span",{class:"tag",title:OPS(o).region?"נקבע ידנית":"לפי הכתובת"},reg),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
+    el("div",{class:"r1"},el("b",{},o.customer||""),el("span",{class:"num note"},(o.num?"הזמנה "+o.num:OPS(o).manual==="task"?"משימה":"הזמנה")+" · "+fmt(o.date)),OPS(o).manual?el("span",{class:"tag w"},OPS(o).manual==="task"?"משימה ידנית":"נוסף ידנית"):null,el("span",{class:"stg s-"+o.stage},stageL(o.stage)),el("span",{class:"tag",title:OPS(o).region?"נקבע ידנית":"לפי הכתובת"},reg),o.delivery?el("span",{class:"tag"},o.delivery):null,...shipTags(o),o.orderTotal?el("span",{class:"tag num"},o.orderTotal):null),
     el("div",{class:"what"},[o.qty,o.model,o.desc].filter(Boolean).join(" · ").slice(0,200)),
     el("div",{class:"note"},[o.address&&("כתובת: "+o.address),o.contact,o.phone,o.fixing&&("קיבוע: "+o.fixing),o.promised&&("הובטח: "+fmt(o.promised))].filter(Boolean).join(" · ")||"אין כתובת – להשלים ב'הובלה / התקנה'"),
     R.length?el("div",{style:"display:grid;gap:6px"},el("div",{class:"note"},el("b",{},"חזר מהצבע"),mode==="ready"?"":" – מה לעשות לפני אספקה:"),...R.map(retRow),mvBox):null,
     AP.length?el("div",{class:"box"},el("b",{},"עדיין בצבע: "),AP.map(({s,x})=>(x.q&&x.q!=="1"?x.q+"× ":"")+x.d+" (הזמנת ספק "+s.num+" מ-"+fmt(s.date)+")").join("; ")):null,
     actBar(o))}
+/* רישום ידני: משימת אספקה (נכנסת ישר ל"מוכן לאספקה") או הזמנה שעוד אין לה מסמך ברווחית (נכנסת כ"התקבלה") */
+function newTaskForm(){const ins={},today=isoL(new Date());
+  const kind=el("select",{id:"ntKind"},el("option",{value:"task"},"משימת אספקה – לשלוח / למסור משהו"),el("option",{value:"order"},"הזמנה שעוד לא נרשמה ברווחית"));
+  const dl=el("select",{id:"ntDeliv"},...["","הובלה","הובלה והתקנה","משלוח","איסוף עצמי"].map(x=>el("option",{value:x},x||"לא צוין")));
+  const F=[["customer","למי (לקוח / אדם) *"],["desc","מה צריך לספק *"],["qty","כמות"],["address","כתובת"],["contact","איש קשר"],["phone","טלפון"],["promised","עד מתי"],["prodNotes","הערה"]];
+  const err=el("div",{class:"err"});
+  const box=el("div",{class:"tedit"},el("label",{for:"ntKind"},"סוג"),kind,...F.flatMap(([k,l])=>{ins[k]=el("input",Object.assign({id:"nt_"+k},k==="promised"?{type:"date"}:k==="phone"?{inputmode:"tel",placeholder:"054-1234567"}:{}));return[el("label",{for:"nt_"+k},l),ins[k]]}),el("label",{for:"ntDeliv"},"אספקה"),dl,
+    el("div",{class:"tbtns"},err,el("button",{class:"btn primary",type:"button",onclick:async e=>{const o={stage:kind.value==="task"?"ready":"new",date:today,delivery:dl.value,ops:{manual:kind.value,by:S.who}};F.forEach(([k])=>o[k]=ins[k].value.trim());
+      if(!o.customer||!o.desc){err.textContent="חסר: למי, ומה צריך לספק.";return}
+      const b=e.currentTarget;b.disabled=true;
+      try{const n=await run("addOrder",S.pw,o,S.who);putRow(n);S.newTask=false;if(kind.value==="task"){S.dView="ready";S.dReg=""}render();toast(kind.value==="task"?"המשימה נוספה ל'מוכן לאספקה'":"ההזמנה נוספה לעץ ההזמנות")}
+      catch(x){b.disabled=false;err.textContent="השמירה נכשלה: "+x.message}}},"שמור"),el("button",{class:"btn",type:"button",onclick:()=>{S.newTask=false;render()}},"ביטול")));
+  return box}
 function moveRet(o,l,num){num=String(num||"").replace(/^0+/,"");const t=num&&S.orders.find(x=>x.id!==o.id&&(String(x.num).replace(/^0+/,"")===num||String(x.rivhitNum||"").replace(/^0+/,"")===num));if(!t){toast("לא נמצאה הזמנה "+num);return}
   const what=(l.qty?l.qty+"× ":"")+(l.desc||"");
   save(o,{links:(o.links||[]).map(x=>x===l?Object.assign({},x,{k:lkey(x),hidden:true,by:S.who,note:"הועבר להזמנה "+t.num}):x)},"חזר מהצבע – הועבר להזמנה "+t.num+" ("+(t.customer||"")+"): "+what);
@@ -902,7 +921,8 @@ function renderDeliv(v,q){let W=dWork(),Rd=dReady(),Pt=dPaint();const hit=o=>!q|
     :view==="ready"?[el("div",{class:"smartbar"},el("b",{},Rd.length+" הזמנות מוכנות לאספקה"),el("span",{class:"note"},"לפי אזור משלוח: בחר אזור, ראה מה מוכן ולאן. אפשר לשלב כמה הזמנות בהובלה אחת. האזור נקבע מהכתובת – לתיקון: 'הובלה / התקנה'.")),regChips,
       ...(shown.length?shown.map(([r,L])=>el("div",{},el("div",{class:"note",style:"margin:8px 0 4px;font-weight:700;font-size:calc(15px*var(--fs))"},r+" · "+L.length+(L.length>1?" הזמנות":" הזמנה")),...L.sort((a,b)=>(a.address||"").localeCompare(b.address||"","he")).map(o=>dCard(o,"ready")))):[el("div",{class:"empty"},reg?"אין הזמנות מוכנות ב"+reg+".":"אין הזמנות מוכנות לאספקה.")])]
     :[el("div",{class:"smartbar"},el("b",{},Pt.length+" הזמנות עדיין בצבע"),el("span",{class:"note"},"ממתינות לחזרה מפלג ניא, לפי הזמנות הספק ברווחית.")),...(Pt.length?Pt.map(o=>dCard(o,"paint")):[el("div",{class:"empty"},"אין הזמנות בצבע."),])];
-  put(v,seg,...body,el("p",{class:"note"},"כללי העבודה אחרי צבע: אשפתונים – פח פנימי; פח מגשים / בורגר ראנץ – דלת; ספסלים – פלטות; אדניות – ניתן לספק, ואם בהזמנת הלקוח כתוב איטום – לאטום."))}
+  const addBar=el("div",{style:"display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0"},el("button",{class:"btn primary",type:"button",onclick:()=>{S.newTask=!S.newTask;render()}},"+ משימת אספקה / הזמנה ידנית"),el("span",{class:"note"},"לדברים שאין להם מסמך ברווחית: פקק שנפל, חלק חילוף, משהו שהבטחת לשלוח."));
+  put(v,seg,addBar,S.newTask?newTaskForm():null,...body,el("p",{class:"note"},"כללי העבודה אחרי צבע: אשפתונים – פח פנימי; פח מגשים / בורגר ראנץ – דלת; ספסלים – פלטות; אדניות – ניתן לספק, ואם בהזמנת הלקוח כתוב איטום – לאטום."))}
 function retAnswer(t){const q=String(t||"");
   if(/חזר(?:ו|ה)?\s*מ(?:ה)?(?:צבע|מצבעה)|הגיע(?:ו|ה)?\s+מ(?:פלג|המצבעה)|מה\s+(?:צריך|נשאר)\s+ל(?:הרכיב|עשות|אטום)|לפני\s+(?:ה)?אספקה/.test(q)){const W=dWork();clearSel();S.tab="deliv";S.dView="work";render();
     const head=W.length?W.length+" הזמנות חזרו מהצבע ומחכות לעבודה: "+W.slice(0,4).map(o=>o.customer).join(", "):"אין כרגע סחורה שחזרה מהצבע וממתינה לעבודה";
